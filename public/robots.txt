@@ -1,0 +1,6 @@
+# Robots.txt for EXCELLENT ACADEMY (Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157)
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://excellentacademyschool.in/sitemap.xml
