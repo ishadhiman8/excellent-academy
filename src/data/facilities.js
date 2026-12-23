@@ -6,6 +6,8 @@ import coCurricularPhoto from "../assets/academy-photos/rangoli-patriotism.jpg";
 import sportsGroundPhoto from "../assets/academy-photos/sports-medals.jpg";
 import campusAcademicPhoto from "../assets/academy-photos/girls-students-faculty-group.jpg";
 import transportCampusPhoto from "../assets/academy-photos/campus-courtyard-students.jpg";
+import computerLabPhoto from "../assets/academy-photos/certificate-distribution-program.jpg";
+import sportsTrainingPhoto from "../assets/academy-photos/annual-sports-sprint-race.jpg";
 
 import harikaranImg from "../assets/staff/harikaran-chaurasia.jpg";
 import ashokImg from "../assets/staff/ashok-kumar.jpg";
@@ -15,6 +17,8 @@ import chitraveshImg from "../assets/staff/chitravesh-sahani.jpg";
 import onkarImg from "../assets/staff/onkar-yadav.jpg";
 import sandeepPrajapatiImg from "../assets/staff/sandeep-prajapati.jpg";
 import sandeepShrivastavaImg from "../assets/staff/sandeep-shrivastava.jpg";
+import akhileshImg from "../assets/staff/akhilesh-kumar-maurya.jpg";
+import alokImg from "../assets/staff/alok-solanki.jpg";
 
 export const facilitiesData = [
   {
@@ -112,5 +116,29 @@ export const facilitiesData = [
     inChargeImage: harikaranImg,
     shortDesc: 'Safe school premises and bus transport serving Lalajot Mahulani, Bridgmanganj, Maharajganj under Manager Harikaran Chaurasia.',
     fullDesc: 'Dedicated school infrastructure, campus safety, and reliable transport routes managed under the supervision of प्रबंधक हरिकरन चौरसिया (Manager Harikaran Chaurasia).'
+  },
+  {
+    id: 'computer-lab-training',
+    title: 'Computer Lab & Digital Education',
+    category: 'Computer Lab',
+    image: computerLabPhoto,
+    inChargeName: 'Akhilesh Kumar Maurya',
+    inChargeRole: 'Computer In-charge',
+    inChargeQual: 'B.A., B.Ed.',
+    inChargeImage: akhileshImg,
+    shortDesc: 'Hands-on computer education, typing, and digital literacy guided by Computer In-charge Akhilesh Kumar Maurya (B.A., B.Ed.).',
+    fullDesc: 'Dedicated computer training sessions covering foundational software skills and digital literacy under the supervision of Computer In-charge Akhilesh Kumar Maurya (B.A., B.Ed.).'
+  },
+  {
+    id: 'physical-training-sports',
+    title: 'Physical Training & Sports Wing',
+    category: 'Sports & Athletics',
+    image: sportsTrainingPhoto,
+    inChargeName: 'Alok Solanki',
+    inChargeRole: 'Sport In Charge',
+    inChargeQual: 'B.Sc.',
+    inChargeImage: alokImg,
+    shortDesc: 'Daily athletics coaching, sports drills, and annual race events led by Sport In Charge Alok Solanki (B.Sc.).',
+    fullDesc: 'Structured physical education, track and sprint coaching, and inter-house sports activities managed by Sport In Charge Alok Solanki (B.Sc.).'
   }
 ];

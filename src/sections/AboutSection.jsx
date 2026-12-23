@@ -120,7 +120,7 @@ const AboutSection = () => {
                   <div className="text-[11px] text-gray-300">{schoolInfo.director?.role || 'Director'} ({schoolInfo.director?.qualification || 'M.A., B.Ed. (TET)'})</div>
                 </div>
                 <div className="px-3 py-1.5 rounded-lg bg-bsa-accent text-bsa-primary font-extrabold text-xs shrink-0 self-start sm:self-center group-hover:scale-105 transition-transform flex items-center gap-1">
-                  <span>Director &amp; Principal Message</span>
+                  <span>Director  Message</span>
                   <span>→</span>
                 </div>
               </Link>

@@ -7,12 +7,22 @@ import onkarImg from '../assets/staff/onkar-yadav.jpg';
 import sandeepPrajapatiImg from '../assets/staff/sandeep-prajapati.jpg';
 import sandeepShrivastavaImg from '../assets/staff/sandeep-shrivastava.jpg';
 import sanjayImg from '../assets/staff/sanjay-kumar-chaurasia.jpg';
+import akhileshImg from '../assets/staff/akhilesh-kumar-maurya.jpg';
+import alokImg from '../assets/staff/alok-solanki.jpg';
 
 export const teamMembers = [
   {
+    id: 'director',
+    name: 'Sanjay Kumar Chaurasia',
+    role: 'Director',
+    qualification: 'M.A., B.Ed. (TET)',
+    department: 'Institutional Direction & Academic Vision',
+    category: 'Leadership',
+    image: sanjayImg
+  },
+  {
     id: 'manager',
     name: 'Harikaran Chaurasia',
-    hindiLabel: 'प्रबंधक - हरिकरन चौरसिया',
     role: 'प्रबंधक (Manager)',
     qualification: 'Institutional Management',
     department: 'Campus Administration & Infrastructure',
@@ -83,13 +93,22 @@ export const teamMembers = [
     image: sandeepShrivastavaImg
   },
   {
-    id: 'director',
-    name: 'Sanjay Kumar Chaurasia',
-    role: 'Director',
-    qualification: 'M.A., B.Ed. (TET)',
-    department: 'Institutional Direction & Academic Vision',
-    category: 'Leadership',
-    image: sanjayImg
+    id: 'computer-incharge',
+    name: 'Akhilesh Kumar Maurya',
+    role: 'Computer In-charge',
+    qualification: 'B.A., B.Ed.',
+    department: 'Computer Lab & Digital Learning',
+    category: 'Administration & Facilities',
+    image: akhileshImg
+  },
+  {
+    id: 'sport-incharge',
+    name: 'Alok Solanki',
+    role: 'Sport In Charge',
+    qualification: 'B.Sc.',
+    department: 'Physical Education & Sports Wing',
+    category: 'Administration & Facilities',
+    image: alokImg
   }
 ];
 
