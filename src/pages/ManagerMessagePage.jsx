@@ -22,8 +22,8 @@ const ManagerMessagePage = () => {
   return (
     <PageTransition>
       <SEO
-        title="Manager's Message | Harikaran Chaurasia - EXCELLENT ACADEMY Maharajganj"
-        description="Read the message from Manager Harikaran Chaurasia on institutional vision, ethical foundation, and academic excellence at EXCELLENT ACADEMY, Bridgmanganj, Maharajganj."
+        title="Manager's Message | Harikaran Chaurasia - Maharajganj"
+        description="Read the message from Manager Harikaran Chaurasia on institutional vision, discipline, and ethics at EXCELLENT ACADEMY, Bridgmanganj, Maharajganj - 273157."
         keywords="Harikaran Chaurasia Manager, EXCELLENT ACADEMY Manager Message, School Leadership Bridgmanganj Maharajganj"
         path="/manager-message"
         schemaType="ProfilePage"

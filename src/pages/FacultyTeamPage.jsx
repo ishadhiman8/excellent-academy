@@ -17,8 +17,8 @@ const FacultyTeamPage = () => {
   return (
     <PageTransition>
       <SEO
-        title="Faculty & Leadership Team | EXCELLENT ACADEMY, Maharajganj"
-        description="Meet our dedicated Principal, Vice Principal, Manager, Coordinators, and subject teachers at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157."
+        title="Faculty & Leadership Team | EXCELLENT ACADEMY, 273157"
+        description="Meet Director Sanjay Kumar Chaurasia, Manager, Principal, and dedicated teaching staff at EXCELLENT ACADEMY in Bridgmanganj, Maharajganj, UP - 273157."
         keywords="EXCELLENT ACADEMY teachers, Bridgmanganj school faculty, Maharajganj educators, UP Board school staff"
         path="/faculty-team"
         breadcrumbs={[

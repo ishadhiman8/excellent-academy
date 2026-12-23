@@ -15,8 +15,8 @@ const FAQ = () => {
   return (
     <PageTransition>
       <SEO
-        title="Frequently Asked Questions (FAQ) | EXCELLENT ACADEMY, Maharajganj"
-        description="Find answers to common questions about UP Board admissions, timings, transport, labs, and curriculum at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, UP - 273157."
+        title="Admissions & School FAQs | EXCELLENT ACADEMY, UP 273157"
+        description="Find answers on UP Board admissions, school timings, bus transport, labs, and curriculum at EXCELLENT ACADEMY in Bridgmanganj, Maharajganj, UP - 273157."
         keywords="EXCELLENT ACADEMY FAQ, UP Board school Bridgmanganj admissions, school transport Maharajganj 273157"
         path="/faq"
         schemaType="FAQPage"

@@ -12,9 +12,9 @@ const Admissions = () => {
   return (
     <PageTransition>
       <SEO
-        title="Online Admissions (Pre-Nursery to Class 10th) | EXCELLENT ACADEMY"
-        description="Apply online for admissions from Pre-Nursery to Class 10th at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157. View guidelines and required documents."
-        keywords="EXCELLENT ACADEMY admission, School admission Bridgmanganj Maharajganj, UP Board registration 273157"
+        title="Student Admissions (Nursery - 10) | EXCELLENT ACADEMY"
+        description="Apply online for Pre-Nursery to Class 10th admissions at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj 273157. View document checklist."
+        keywords="UP Board School Admission 2026, Best UP Board School in Lalajot Mahulani Bridgmanganj Maharajganj UP273157, Nursery to Class 10th Admission Maharajganj, EXCELLENT ACADEMY"
         path="/admissions"
         breadcrumbs={[
           { name: 'Home', path: '/' },

@@ -26,6 +26,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import Button from './Button';
 import { schoolInfo } from '../data/navigation';
 import { getAcademicSession } from '../utils/academicSession';
+import { openWhatsAppMessage } from '../utils/whatsapp';
 
 const STEPS = [
   { id: 1, title: 'Student Info', icon: User, subtitle: 'Child details & grade' },
@@ -38,6 +39,7 @@ const FullAdmissionForm = () => {
   const { startYear } = getAcademicSession();
   const [currentStep, setCurrentStep] = useState(1);
   const [submittedRef, setSubmittedRef] = useState(null);
+  const [submittedWhatsappUrl, setSubmittedWhatsappUrl] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
 
@@ -63,7 +65,7 @@ const FullAdmissionForm = () => {
 
     // Step 3: Address & Transport
     residentialAddress: '',
-    cityTown: 'Lalajot Mahulani, Bridmanaganj',
+    cityTown: 'Lalajot Mahulani, Bridgmanganj',
     state: 'Uttar Pradesh',
     pincode: '273157',
     needTransport: 'No',
@@ -142,7 +144,6 @@ const FullAdmissionForm = () => {
     setFormError('');
 
     const refCode = `EA-${startYear}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const phoneNumber = (schoolInfo.whatsappPhone || '919670487829').replace(/[^0-9]/g, '');
 
     let text = `*NEW STUDENT ADMISSION REGISTRATION*\n`;
     text += `*EXCELLENT ACADEMY*\n`;
@@ -154,17 +155,17 @@ const FullAdmissionForm = () => {
     text += `• *Date of Birth:* ${formData.dob}\n`;
     text += `• *Gender:* ${formData.gender}\n`;
     text += `• *Grade Applying:* ${formData.gradeApplying}\n`;
-    if (formData.bloodGroup && formData.bloodGroup !== 'Unknown') text += `• *Blood Group:* ${formData.bloodGroup}\n`;
-    if (formData.aadhaarNumber) text += `• *Aadhaar No:* ${formData.aadhaarNumber}\n`;
-    if (formData.category) text += `• *Category:* ${formData.category}\n`;
+    text += `• *Blood Group:* ${formData.bloodGroup || 'Unknown'}\n`;
+    text += `• *Aadhaar No:* ${formData.aadhaarNumber || 'Not Provided'}\n`;
+    text += `• *Category:* ${formData.category || 'General'}\n`;
 
     text += `\n👨‍👩‍👧 *PARENT / GUARDIAN DETAILS*\n`;
     text += `• *Father's Name:* ${formData.fatherName} (${formData.fatherOccupation || 'N/A'})\n`;
     text += `• *Mother's Name:* ${formData.motherName} (${formData.motherOccupation || 'N/A'})\n`;
     text += `• *Primary Mobile:* ${formData.primaryPhone}\n`;
-    if (formData.whatsappPhone) text += `• *WhatsApp Mobile:* ${formData.whatsappPhone}\n`;
-    if (formData.altPhone) text += `• *Alternate Mobile:* ${formData.altPhone}\n`;
-    if (formData.email) text += `• *Email:* ${formData.email}\n`;
+    text += `• *WhatsApp Mobile:* ${formData.whatsappPhone || formData.primaryPhone}\n`;
+    text += `• *Alternate Mobile:* ${formData.altPhone || 'N/A'}\n`;
+    text += `• *Email:* ${formData.email || 'Not Provided'}\n`;
 
     text += `\n📍 *RESIDENTIAL ADDRESS & TRANSPORT*\n`;
     text += `• *Address:* ${formData.residentialAddress}, ${formData.cityTown}, ${formData.state} - ${formData.pincode}\n`;
@@ -173,25 +174,21 @@ const FullAdmissionForm = () => {
       text += `• *Preferred Pickup Point:* ${formData.pickupPoint}\n`;
     }
 
-    if (formData.previousSchool) {
-      text += `\n🏫 *PREVIOUS SCHOOLING*\n`;
-      text += `• *Previous School:* ${formData.previousSchool} (Class Passed: ${formData.lastGradePassed || 'N/A'})\n`;
-    }
-    if (formData.medicalNotes) {
-      text += `• *Medical Notes:* ${formData.medicalNotes}\n`;
-    }
+    text += `\n🏫 *PREVIOUS SCHOOLING & OTHER DETAILS*\n`;
+    text += `• *Previous School:* ${formData.previousSchool || 'First-Time Admission / N/A'}\n`;
+    text += `• *Last Class Passed:* ${formData.lastGradePassed || 'N/A'}\n`;
+    text += `• *How Heard About Us:* ${formData.howHeard || 'N/A'}\n`;
+    text += `• *Medical Notes:* ${formData.medicalNotes || 'None'}\n`;
+    text += `• *Declaration Accepted:* ${formData.declarationAccepted ? 'Yes' : 'No'}\n`;
 
     text += `\n------------------------------------\n`;
     text += `Please confirm receipt and guide on physical document verification. Thank you!`;
 
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
-
-    setTimeout(() => {
-      setSubmittedRef(refCode);
-      setIsSubmitting(false);
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      window.scrollTo({ top: 300, behavior: 'smooth' });
-    }, 500);
+    const whatsappUrl = openWhatsAppMessage(text);
+    setSubmittedWhatsappUrl(whatsappUrl);
+    setSubmittedRef(refCode);
+    setIsSubmitting(false);
+    window.scrollTo({ top: 300, behavior: 'smooth' });
   };
 
   const handlePrint = () => {
@@ -366,20 +363,19 @@ const FullAdmissionForm = () => {
               </button>
 
               <a
-                href={`https://wa.me/${(schoolInfo.whatsappPhone || '919670487829').replace(/[^0-9]/g, '')}?text=Hello!%20I%20have%20submitted%20online%20admission%20application%20Ref%20%23${submittedRef}%20for%20my%20child%20${encodeURIComponent(
-                  formData.studentFullName
-                )}.%20Please%20guide%20me%20on%20next%20steps.`}
+                href={submittedWhatsappUrl || `https://wa.me/${(schoolInfo.whatsappPhone || '919670487829').replace(/[^0-9]/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-6 py-3 rounded-xl bg-bsa-accent hover:bg-bsa-accent/90 text-bsa-primary font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md"
               >
                 <FaWhatsapp className="w-5 h-5" />
-                <span>Resend on WhatsApp</span>
+                <span>Send Full Form on WhatsApp</span>
               </a>
 
               <button
                 onClick={() => {
                   setSubmittedRef(null);
+                  setSubmittedWhatsappUrl('');
                   setCurrentStep(1);
                   setFormData({
                     studentFullName: '',
@@ -400,7 +396,7 @@ const FullAdmissionForm = () => {
                     residentialAddress: '',
                     cityTown: 'Lalajot Mahulani, Bridgmanganj',
                     state: 'Uttar Pradesh',
-                    pincode: '',
+                    pincode: '273157',
                     needTransport: 'No',
                     pickupPoint: '',
                     previousSchool: '',

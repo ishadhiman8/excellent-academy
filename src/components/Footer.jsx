@@ -124,7 +124,7 @@ const Footer = () => {
             <ul className="space-y-4 text-xs sm:text-sm font-medium">
               <li>
                 <Link
-                  to="/admissions#admission-form"
+                  to="/student-login"
                   className="text-gray-300 hover:text-bsa-accent transition-colors flex items-center gap-1.5"
                 >
                   <ArrowRight className="w-3.5 h-3.5 text-bsa-accent shrink-0" /> Student Login

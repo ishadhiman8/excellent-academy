@@ -12,8 +12,8 @@ const Facilities = () => {
   return (
     <PageTransition>
       <SEO
-        title="Faculty & Campus Facilities | EXCELLENT ACADEMY, Bridgmanganj"
-        description="Explore science & computer labs, library, sports ground, transport, and experienced leadership at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj."
+        title="Campus Facilities & Staff | EXCELLENT ACADEMY, 273157"
+        description="Explore science labs, computer lab, smart classrooms, sports wing, and safe campus transport at EXCELLENT ACADEMY in Bridgmanganj, Maharajganj, UP 273157."
         keywords="EXCELLENT ACADEMY facilities, science lab computer lab Bridgmanganj, school transport Maharajganj 273157"
         path="/facilities"
         breadcrumbs={[

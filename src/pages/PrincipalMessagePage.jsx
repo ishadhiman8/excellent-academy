@@ -20,8 +20,8 @@ const PrincipalMessagePage = () => {
   return (
     <PageTransition>
       <SEO
-        title="Director & Principal's Message | EXCELLENT ACADEMY, Maharajganj"
-        description="Read the messages from Director Sanjay Kumar Chaurasia (M.A., B.Ed. (TET)) and Principal Ashok Kumar (M.A., B.Ed.) at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj."
+        title="Director & Principal Message | EXCELLENT ACADEMY, UP"
+        description="Read messages from Director Sanjay Kumar Chaurasia and Principal Ashok Kumar at EXCELLENT ACADEMY in Lalajot Mahulani, Bridgmanganj, Maharajganj 273157."
         keywords="Sanjay Kumar Chaurasia Director EXCELLENT ACADEMY, Ashok Kumar Principal EXCELLENT ACADEMY, UP Board School Leadership Maharajganj"
         path="/principal-message"
         schemaType="ProfilePage"

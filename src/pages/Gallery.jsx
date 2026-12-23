@@ -32,8 +32,8 @@ const Gallery = () => {
   return (
     <PageTransition>
       <SEO
-        title="School Photo Gallery | EXCELLENT ACADEMY, Bridgmanganj, Maharajganj"
-        description="Browse campus memories of science exhibitions, sports meets, educational tours, and cultural celebrations at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj."
+        title="School Photo Gallery | EXCELLENT ACADEMY, Maharajganj"
+        description="Browse campus photo memories of science fairs, sports meets, cultural celebrations, and field trips at EXCELLENT ACADEMY in Bridgmanganj, UP - 273157."
         keywords="EXCELLENT ACADEMY photo gallery, school events photos Bridgmanganj, Maharajganj school gallery"
         path="/gallery"
         schemaType="ImageGallery"
@@ -73,9 +73,10 @@ const Gallery = () => {
               >
                 <img
                   src={item.image}
-                  alt={`EXCELLENT ACADEMY Gallery Photo ${item.id}`}
+                  alt={`${item.title || 'EXCELLENT ACADEMY Campus Photo'} - Lalajot Mahulani Bridgmanganj Maharajganj UP 273157`}
                   className="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500"
                   loading="lazy"
+                  decoding="async"
                 />
 
                 {/* Subtle Hover Overlay */}

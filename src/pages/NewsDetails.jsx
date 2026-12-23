@@ -24,8 +24,8 @@ const NewsDetails = () => {
     return (
       <PageTransition>
         <SEO
-          title="News Not Found | EXCELLENT ACADEMY"
-          description="The requested news update could not be found."
+          title="News Update Not Found | EXCELLENT ACADEMY, UP - 273157"
+          description="The news update you requested could not be found. Browse official announcements, school circulars, and upcoming campus events at EXCELLENT ACADEMY today."
           noIndex={true}
         />
         <PageHeader

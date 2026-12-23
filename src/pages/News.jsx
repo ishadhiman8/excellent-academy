@@ -14,8 +14,8 @@ const News = () => {
   return (
     <PageTransition>
       <SEO
-        title="News, Events & Blog | EXCELLENT ACADEMY, Bridgmanganj, Maharajganj"
-        description="Stay updated with announcements, school events, exam schedules, and campus articles at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157."
+        title="School News, Events & Blog | EXCELLENT ACADEMY, UP"
+        description="Stay updated with official announcements, school events, sports meets, and student circulars at EXCELLENT ACADEMY in Bridgmanganj, Maharajganj 273157."
         keywords="EXCELLENT ACADEMY news, Bridgmanganj school events, Maharajganj school circulars and updates"
         path="/news"
         schemaType="CollectionPage"

@@ -24,8 +24,8 @@ const BlogDetails = () => {
     return (
       <PageTransition>
         <SEO
-          title="Blog Article Not Found | EXCELLENT ACADEMY"
-          description="The requested school blog article could not be found."
+          title="Blog Article Not Found | EXCELLENT ACADEMY, UP 273157"
+          description="The school blog article you requested could not be found. Explore UP Board exam tips, value education articles, and campus stories at EXCELLENT ACADEMY."
           noIndex={true}
         />
         <PageHeader

@@ -21,9 +21,10 @@ const Home = () => {
   return (
     <PageTransition>
       <SEO
-        title="Best School in Lalajot Mahulani, Bridgmanganj | EXCELLENT ACADEMY, District Maharajganj"
-        description="Welcome to EXCELLENT ACADEMY — recognized as the best UP Board English medium school in Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157. Delivering academic rigor, ethical discipline, and holistic growth from Pre-Nursery to 10th class."
-        keywords="best school in lalajot mahulani bridgmanganj, top school in maharajganj, EXCELLENT ACADEMY, school admissions lalajot mahulani bridgmanganj"
+        title="Best UP Board School Bridgmanganj | EXCELLENT ACADEMY"
+        description="EXCELLENT ACADEMY is a UP Board English medium school in Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157 for Pre-Nursery to Class 10th students."
+        keywords="Best UP Board School in Lalajot Mahulani Bridgmanganj Maharajganj UP273157, UP Board School Admission 2026, Top Inter College in Bridgmanganj Maharajganj, EXCELLENT ACADEMY Maharajganj"
+        path="/"
       />
       <Hero />
       <TrustBar />

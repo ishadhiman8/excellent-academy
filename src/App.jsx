@@ -27,6 +27,7 @@ import NotFound from './pages/NotFound';
 
 import CourseDetails from './pages/CourseDetails';
 import PublicDisclosurePage from './pages/PublicDisclosurePage';
+import StudentLogin from './pages/StudentLogin';
 
 function App() {
   return (
@@ -44,6 +45,7 @@ function App() {
             <Route path="/courses" element={<CourseDetails />} />
             <Route path="/class-details" element={<CourseDetails />} />
             <Route path="/admissions" element={<Admissions />} />
+            <Route path="/student-login" element={<StudentLogin />} />
             <Route path="/campus-life" element={<CampusLife />} />
             <Route path="/campus-life/:id" element={<CampusLifeDetails />} />
             <Route path="/facilities" element={<Facilities />} />

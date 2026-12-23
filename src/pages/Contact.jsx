@@ -9,9 +9,9 @@ const Contact = () => {
   return (
     <PageTransition>
       <SEO
-        title="Contact Us & Campus Map | EXCELLENT ACADEMY, Bridgmanganj, Maharajganj"
-        description="Contact EXCELLENT ACADEMY in Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157. Call +91 9670487829 or +91 8795373906, view campus map, and send inquiries."
-        keywords="Contact EXCELLENT ACADEMY, School address Lalajot Mahulani Bridgmanganj, Maharajganj school phone 273157"
+        title="Contact & Campus Map | EXCELLENT ACADEMY, Maharajganj"
+        description="Contact EXCELLENT ACADEMY in Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157. Call 9670487829 or 8795373906, view campus map, and visit campus."
+        keywords="UP Board school address LALAJOT MAHULANI BRIDGMANAGANJ MAHARAJGANJ UP273157, school near LALAJOT MAHULANI BRIDGMANAGANJ MAHARAJGANJ UP273157, best school in LALAJOT MAHULANI BRIDGMANAGANJ, contact EXCELLENT ACADEMY"
         path="/contact"
         schemaType="ContactPage"
         breadcrumbs={[

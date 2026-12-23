@@ -6,6 +6,7 @@ import SectionHeading from '../components/SectionHeading';
 import Button from '../components/Button';
 import { fadeIn, staggerContainer } from '../utils/motionVariants';
 import { schoolInfo } from '../data/navigation';
+import { openWhatsAppMessage } from '../utils/whatsapp';
 
 const steps = [
   {
@@ -35,7 +36,7 @@ const AdmissionsSection = () => {
     message: ''
   });
 
-  const [status, setStatus] = useState({ loading: false, success: false, error: '' });
+  const [status, setStatus] = useState({ loading: false, success: false, error: '', phone: '', whatsappUrl: '' });
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -44,36 +45,30 @@ const AdmissionsSection = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.parentName || !formData.phone || !formData.childName) {
-      setStatus({ loading: false, success: false, error: 'Please fill in all required fields (*).' });
+      setStatus({ loading: false, success: false, error: 'Please fill in all required fields (*).', phone: '', whatsappUrl: '' });
       return;
     }
-
-    setStatus({ loading: true, success: false, error: '' });
-
-    const phoneNumber = (schoolInfo.whatsappPhone || '919670487829').replace(/[^0-9]/g, '');
 
     let text = `*New Admission Inquiry - EXCELLENT ACADEMY*\n\n`;
     text += `👤 *Parent/Guardian:* ${formData.parentName}\n`;
     text += `📞 *Phone:* ${formData.phone}\n`;
-    if (formData.email) text += `📧 *Email:* ${formData.email}\n`;
+    text += `📧 *Email:* ${formData.email || 'Not Provided'}\n`;
     text += `👶 *Child's Name:* ${formData.childName}\n`;
     text += `🏫 *Class Seeking:* ${formData.grade}\n`;
-    if (formData.message) text += `💬 *Message:* ${formData.message}\n`;
+    text += `💬 *Message:* ${formData.message || 'N/A'}\n`;
 
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+    const whatsappUrl = openWhatsAppMessage(text);
+    const submittedPhone = formData.phone;
 
-    setTimeout(() => {
-      setStatus({ loading: false, success: true, error: '' });
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      setFormData({
-        parentName: '',
-        phone: '',
-        email: '',
-        childName: '',
-        grade: 'Play Group / Pre-Nursery',
-        message: ''
-      });
-    }, 600);
+    setStatus({ loading: false, success: true, error: '', phone: submittedPhone, whatsappUrl });
+    setFormData({
+      parentName: '',
+      phone: '',
+      email: '',
+      childName: '',
+      grade: 'Play Group / Pre-Nursery',
+      message: ''
+    });
   };
 
   return (
@@ -161,13 +156,26 @@ const AdmissionsSection = () => {
                   <div className="w-16 h-16 rounded-full bg-bsa-green/10 text-bsa-green flex items-center justify-center mx-auto border border-bsa-green/20">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="text-2xl font-bold text-bsa-primary font-heading">Inquiry Received!</h4>
+                  <h4 className="text-2xl font-bold text-bsa-primary font-heading">Inquiry Ready on WhatsApp!</h4>
                   <p className="text-sm text-bsa-muted max-w-md mx-auto font-sans">
-                    Thank you for reaching out to EXCELLENT ACADEMY. Our admission desk will contact you at <strong>{formData.phone}</strong> shortly.
+                    Thank you for reaching out to EXCELLENT ACADEMY. Our admission desk will respond to <strong>{status.phone}</strong> shortly.
                   </p>
-                  <Button variant="primary" size="sm" onClick={() => setStatus({ loading: false, success: false, error: '' })}>
-                    Submit Another Enquiry
-                  </Button>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    {status.whatsappUrl && (
+                      <a
+                        href={status.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bsa-accent hover:bg-bsa-accent/90 text-bsa-primary font-extrabold text-xs uppercase tracking-wider shadow-sm"
+                      >
+                        <FaWhatsapp className="w-4 h-4" />
+                        <span>Open in WhatsApp</span>
+                      </a>
+                    )}
+                    <Button variant="primary" size="sm" onClick={() => setStatus({ loading: false, success: false, error: '', phone: '', whatsappUrl: '' })}>
+                      Submit Another Enquiry
+                    </Button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 font-sans">

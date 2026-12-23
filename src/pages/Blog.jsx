@@ -9,8 +9,8 @@ const Blog = () => {
   return (
     <PageTransition>
       <SEO
-        title="School Blog & Articles | EXCELLENT ACADEMY, Maharajganj"
-        description="Read educational articles, UP Board exam preparation tips, value education insights, and campus stories from EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj."
+        title="School Blog & Study Tips | EXCELLENT ACADEMY, UP 273157"
+        description="Read helpful UP Board exam preparation tips, value education insights, and campus stories from EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj 273157."
         keywords="EXCELLENT ACADEMY blog, UP Board study tips maharajganj, value education articles, school blog bridgmanganj"
         path="/blog"
         schemaType="Blog"

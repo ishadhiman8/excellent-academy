@@ -21,9 +21,9 @@ const Academics = () => {
   return (
     <PageTransition>
       <SEO
-        title="Academics (Pre-Nursery to Class 10th UP Board) | EXCELLENT ACADEMY"
-        description="Explore UP Board English medium academic programs from Pre-Nursery to Class 10th at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157."
-        keywords="UP Board School Bridgmanganj, Pre-Nursery to Class 10th Maharajganj, English Medium Curriculum EXCELLENT ACADEMY"
+        title="UP Board Academics (Nursery - 10) | EXCELLENT ACADEMY"
+        description="Explore UP Board English medium academic programs from Pre-Nursery to Class 10th at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj 273157."
+        keywords="Best UP Board School in Maharajganj, Nursery to Class 10th UP Board Curriculum Bridgmanganj, Top Inter College in Maharajganj, EXCELLENT ACADEMY Lalajot Mahulani 273157"
         path="/academics"
         breadcrumbs={[
           { name: 'Home', path: '/' },

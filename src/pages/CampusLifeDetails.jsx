@@ -23,8 +23,8 @@ const CampusLifeDetails = () => {
     return (
       <PageTransition>
         <SEO
-          title="Campus Activity Not Found | EXCELLENT ACADEMY"
-          description="The requested campus activity page could not be found."
+          title="Campus Activity Not Found | EXCELLENT ACADEMY, 273157"
+          description="The campus activity you requested could not be found. Explore sports meets, workshops, celebrations, and student life at EXCELLENT ACADEMY Bridgmanganj."
           noIndex={true}
         />
         <PageHeader

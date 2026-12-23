@@ -195,14 +195,28 @@ const CourseDetails = () => {
   return (
     <PageTransition>
       <SEO
-        title="Course & Class Details (Pre-Nursery to 10th) | EXCELLENT ACADEMY"
-        description="Class-wise UP Board curriculum, core subjects, smart classrooms, and assessment patterns from Pre-Nursery to Class 10th at EXCELLENT ACADEMY, Bridgmanganj, Maharajganj."
-        keywords="EXCELLENT ACADEMY classes, UP Board syllabus Pre-Nursery to Class 10, Bridgmanganj school courses"
+        title="Course & Class Details (Up to 10) | EXCELLENT ACADEMY"
+        description="View UP Board subjects, smart classes, age criteria, and class curriculum from Pre-Nursery to Class 10th at EXCELLENT ACADEMY, Bridgmanganj, Maharajganj."
+        keywords="EXCELLENT ACADEMY Lalajot Mahulani Bridgmanganj Maharajganj UP273157, UP Board Syllabus Nursery to Class 10th, Best UP Board School in Bridgmanganj"
         path="/course-details"
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Academics', path: '/academics' },
           { name: 'Course & Class Details', path: '/course-details' }
+        ]}
+        extraSchema={[
+          {
+            '@type': 'Course',
+            name: 'UP Board Pre-Primary & Primary Wing (Pre-Nursery to Class 5th)',
+            description: 'Activity-based English medium foundational learning under UP Board guidelines.',
+            provider: { '@id': 'https://excellentacademyschool.in/#school' }
+          },
+          {
+            '@type': 'Course',
+            name: 'UP Board Middle & High School Wing (Class 6th to Class 10th)',
+            description: 'Comprehensive UP Board preparation covering Science, Mathematics, English, Hindi, and Social Science.',
+            provider: { '@id': 'https://excellentacademyschool.in/#school' }
+          }
         ]}
       />
 

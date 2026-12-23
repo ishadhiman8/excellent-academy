@@ -9,8 +9,8 @@ const NotFound = () => {
   return (
     <PageTransition>
       <SEO
-        title="Page Not Found | 404 Error - EXCELLENT ACADEMY"
-        description="The page you are looking for does not exist on EXCELLENT ACADEMY website. Return to our homepage to explore admissions and academics."
+        title="404 Page Not Found | EXCELLENT ACADEMY, Maharajganj"
+        description="The page you requested could not be found on EXCELLENT ACADEMY website. Return to our homepage for UP Board admissions, academics, and school contacts."
         keywords="404 error, page not found, EXCELLENT ACADEMY"
         noIndex={true}
       />

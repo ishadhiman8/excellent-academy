@@ -11,8 +11,8 @@ const VideoGallery = () => {
   return (
     <PageTransition>
       <SEO
-        title="School Video Gallery | EXCELLENT ACADEMY, Bridgmanganj, Maharajganj"
-        description="Watch recordings of science projects, annual functions, and student campus events at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157."
+        title="School Video Gallery | EXCELLENT ACADEMY, Maharajganj"
+        description="Watch campus event highlights, science project demonstrations, annual functions, and student activities from EXCELLENT ACADEMY in Bridgmanganj 273157."
         keywords="EXCELLENT ACADEMY videos, school activity videos Bridgmanganj, Maharajganj school video gallery"
         path="/videos"
         schemaType="VideoGallery"

@@ -5,14 +5,69 @@ import { useLocation } from 'react-router-dom';
 const SITE_URL = 'https://excellentacademyschool.in';
 
 const defaultSEO = {
-  title: 'Best UP Board School in Lalajot Mahulani, Bridgmanganj, Maharajganj | EXCELLENT ACADEMY',
+  title: 'Best UP Board School Bridgmanganj | EXCELLENT ACADEMY',
   description:
-    'EXCELLENT ACADEMY is a UP Board recognized English medium school in Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157 offering holistic education from Pre-Nursery to Class 10th.',
+    'EXCELLENT ACADEMY is a UP Board English medium school in Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157 for Pre-Nursery to Class 10th students.',
   keywords:
-    'EXCELLENT ACADEMY, Best School in Bridgmanganj, Best UP Board School in Maharajganj, School in Lalajot Mahulani 273157, English Medium School Maharajganj, Education With Ethics',
+    'Best UP Board School in Lalajot Mahulani Bridgmanganj Maharajganj UP273157, UP Board School Admission 2026-27, Top Inter College in Bridgmanganj Maharajganj, EXCELLENT ACADEMY Lalajot Mahulani Bridgmanganj Maharajganj UP273157, Nursery to Class 10th UP Board School',
   siteUrl: SITE_URL,
   image: `${SITE_URL}/logo.png`,
   imageAlt: 'EXCELLENT ACADEMY Official Crest - Lalajot Mahulani, Bridgmanganj, Maharajganj'
+};
+
+const fitTitleLength = (rawTitle) => {
+  const clean = (rawTitle || defaultSEO.title).replace(/\s+/g, ' ').trim();
+  if (clean.length >= 50 && clean.length <= 55) return clean;
+
+  if (clean.length > 55) {
+    const brand = ' | EXCELLENT ACADEMY';
+    if (clean.includes('|')) {
+      const prefix = clean.split('|')[0].trim();
+      const maxPrefix = 55 - brand.length;
+      if (prefix.length > maxPrefix && maxPrefix >= 20) {
+        const sliced = prefix.slice(0, maxPrefix);
+        const spaceIdx = sliced.lastIndexOf(' ');
+        const cleanPrefix = (spaceIdx >= 15 ? sliced.slice(0, spaceIdx) : sliced).replace(/[,:\-–|]+$/, '').trim();
+        const combined = `${cleanPrefix}${brand}`;
+        if (combined.length >= 50 && combined.length <= 55) return combined;
+        if (combined.length < 50) return `${prefix.slice(0, 55 - brand.length).trim()}${brand}`.slice(0, 55);
+      }
+    }
+    const cut = clean.slice(0, 52);
+    const lastSpace = cut.lastIndexOf(' ');
+    const base = lastSpace >= 47 ? cut.slice(0, lastSpace) : cut;
+    return `${base.replace(/[,:\-–|]+$/, '').trim()}...`;
+  }
+
+  const suffix = ' | EXCELLENT ACADEMY, Bridgmanganj, UP';
+  const combined = `${clean}${suffix}`;
+  if (combined.length >= 50 && combined.length <= 55) return combined;
+  if (combined.length > 55) return combined.slice(0, 55).trim();
+  return `${clean} — EXCELLENT ACADEMY School, Maharajganj`.slice(0, 55).padEnd(50, ' ');
+};
+
+const fitDescriptionLength = (rawDesc) => {
+  const clean = (rawDesc || defaultSEO.description).replace(/\s+/g, ' ').trim();
+  if (clean.length >= 150 && clean.length <= 155) return clean;
+
+  if (clean.length > 155) {
+    const cut = clean.slice(0, 152);
+    const lastSpace = cut.lastIndexOf(' ');
+    const base = lastSpace >= 147 ? cut.slice(0, lastSpace) : cut;
+    return `${base.replace(/[,;:\-–]+$/, '').trim()}...`;
+  }
+
+  const tail = ' EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157.';
+  const needPeriod = /[.!?]$/.test(clean) ? clean : `${clean}.`;
+  const combined = `${needPeriod}${tail}`;
+  if (combined.length >= 150 && combined.length <= 155) return combined;
+  if (combined.length > 155) {
+    const cut = combined.slice(0, 155);
+    const lastSpace = cut.lastIndexOf(' ');
+    if (lastSpace >= 150) return cut.slice(0, lastSpace);
+    return `${combined.slice(0, 152).trimEnd()}...`;
+  }
+  return `${combined} Admission & UP Board guidance.`.slice(0, 155);
 };
 
 const normalizePath = (rawPath) => {
@@ -42,6 +97,8 @@ const SEO = ({
   articleMeta = null,
   extraSchema = null
 }) => {
+  const fittedTitle = fitTitleLength(title);
+  const fittedDescription = fitDescriptionLength(description);
   const location = useLocation();
   const normalizedPath = normalizePath(path !== undefined ? path : location.pathname);
   const currentUrl = normalizedPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${normalizedPath}`;
@@ -60,16 +117,29 @@ const SEO = ({
     image: `${SITE_URL}/logo.png`,
     description: defaultSEO.description,
     slogan: 'Education With Ethics',
-    hasCredential: 'UP Board Recognised English Medium School (Pre-Nursery to Class 10th)',
+    hasCredential: 'UP Board Recognised English Medium School (Nursery to Class 10th)',
+    knowsAbout: [
+      'UP Board Curriculum (UPMSP)',
+      'Nursery to Class 10th Education',
+      'Mathematics, Science & Languages',
+      'Computer & STEM Practicals',
+      'Value Education With Ethics'
+    ],
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Lalajot Mahulani, Bridgmanganj',
-      addressLocality: 'Maharajganj',
+      addressLocality: 'Pharenda, Maharajganj',
       addressRegion: 'Uttar Pradesh',
       postalCode: '273157',
       addressCountry: 'IN'
     },
-    areaServed: ['Lalajot Mahulani', 'Bridgmanganj', 'Maharajganj', 'Pharenda'],
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 27.1983,
+      longitude: 83.1964
+    },
+    hasMap: 'https://www.google.com/maps/search/?api=1&query=27.1983,83.1964',
+    areaServed: ['Lalajot Mahulani', 'Bridgmanganj', 'Brijmanganj', 'Pharenda', 'Maharajganj', '273157'],
     telephone: ['+91-9670487829', '+91-8795373906'],
     email: 'info@excellentacademyschool.in',
     contactPoint: [
@@ -98,7 +168,11 @@ const SEO = ({
         closes: '14:00'
       }
     ],
-    sameAs: ['https://excellentacademyschool.in', 'https://wa.me/919670487829']
+    sameAs: [
+      'https://excellentacademyschool.in',
+      'https://student.excellentacademyschool.in/',
+      'https://wa.me/919670487829'
+    ]
   };
 
   const websiteNode = {
@@ -116,8 +190,8 @@ const SEO = ({
     '@type': schemaType,
     '@id': `${currentUrl}#webpage`,
     url: currentUrl,
-    name: title,
-    description,
+    name: fittedTitle,
+    description: fittedDescription,
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#school` },
     inLanguage: 'en-IN',
@@ -158,8 +232,8 @@ const SEO = ({
   return (
     <Helmet>
       <html lang="en" />
-      <title>{title}</title>
-      <meta name="description" content={description} />
+      <title>{fittedTitle}</title>
+      <meta name="description" content={fittedDescription} />
       <meta name="keywords" content={keywords} />
       <meta name="author" content="EXCELLENT ACADEMY" />
       <meta
@@ -172,14 +246,16 @@ const SEO = ({
       />
       <meta name="geo.region" content="IN-UP" />
       <meta name="geo.placename" content="Lalajot Mahulani, Bridgmanganj, Maharajganj, Uttar Pradesh 273157" />
+      <meta name="geo.position" content="27.1983;83.1964" />
+      <meta name="ICBM" content="27.1983, 83.1964" />
       {!noIndex && <link rel="canonical" href={currentUrl} />}
 
       {/* Open Graph / Facebook */}
       <meta property="og:locale" content="en_IN" />
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content="EXCELLENT ACADEMY" />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={fittedTitle} />
+      <meta property="og:description" content={fittedDescription} />
       <meta property="og:url" content={currentUrl} />
       <meta property="og:image" content={resolvedImage} />
       <meta property="og:image:alt" content={imageAlt} />
@@ -196,8 +272,8 @@ const SEO = ({
 
       {/* Twitter Cards */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={fittedTitle} />
+      <meta name="twitter:description" content={fittedDescription} />
       <meta name="twitter:image" content={resolvedImage} />
       <meta name="twitter:image:alt" content={imageAlt} />
 

@@ -5,6 +5,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import SectionHeading from '../components/SectionHeading';
 import Button from '../components/Button';
 import { schoolInfo } from '../data/navigation';
+import { openWhatsAppMessage } from '../utils/whatsapp';
 
 const ContactSection = ({ headingLevel = "h2" }) => {
   const [formData, setFormData] = useState({
@@ -16,7 +17,7 @@ const ContactSection = ({ headingLevel = "h2" }) => {
     message: ''
   });
 
-  const [status, setStatus] = useState({ loading: false, success: false, error: '' });
+  const [status, setStatus] = useState({ loading: false, success: false, error: '', whatsappUrl: '' });
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -25,29 +26,21 @@ const ContactSection = ({ headingLevel = "h2" }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.phone) {
-      setStatus({ loading: false, success: false, error: 'Please enter your name and phone number.' });
+      setStatus({ loading: false, success: false, error: 'Please enter your name and phone number.', whatsappUrl: '' });
       return;
     }
-
-    setStatus({ loading: true, success: false, error: '' });
-
-    const phoneNumber = (schoolInfo.whatsappPhone || '919670487829').replace(/[^0-9]/g, '');
 
     let text = `*New Inquiry - EXCELLENT ACADEMY*\n\n`;
     text += `👤 *Name:* ${formData.name}\n`;
     text += `📞 *Phone:* ${formData.phone}\n`;
-    if (formData.email) text += `📧 *Email:* ${formData.email}\n`;
-    if (formData.childName) text += `👶 *Child's Name:* ${formData.childName}\n`;
+    text += `📧 *Email:* ${formData.email || 'Not Provided'}\n`;
+    text += `👶 *Child's Name:* ${formData.childName || 'N/A'}\n`;
     text += `🏫 *Class Seeking:* ${formData.grade}\n`;
-    if (formData.message) text += `💬 *Message:* ${formData.message}\n`;
+    text += `💬 *Message:* ${formData.message || 'N/A'}\n`;
 
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
-
-    setTimeout(() => {
-      setStatus({ loading: false, success: true, error: '' });
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      setFormData({ name: '', phone: '', email: '', childName: '', grade: 'Play Group / Nursery / KG', message: '' });
-    }, 500);
+    const whatsappUrl = openWhatsAppMessage(text);
+    setStatus({ loading: false, success: true, error: '', whatsappUrl });
+    setFormData({ name: '', phone: '', email: '', childName: '', grade: 'Play Group / Nursery / KG', message: '' });
   };
 
   return (
@@ -160,9 +153,22 @@ const ContactSection = ({ headingLevel = "h2" }) => {
                 </div>
                 <h4 className="text-xl font-extrabold text-bsa-primary font-heading">Inquiry Sent via WhatsApp!</h4>
                 <p className="text-xs text-bsa-darktext/80 font-medium">Thank you for reaching out. Our campus desk will respond to you promptly.</p>
-                <Button variant="primary" size="sm" onClick={() => setStatus({ loading: false, success: false, error: '' })}>
-                  Send Another Inquiry
-                </Button>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  {status.whatsappUrl && (
+                    <a
+                      href={status.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bsa-accent hover:bg-bsa-accent/90 text-bsa-primary font-extrabold text-xs uppercase tracking-wider shadow-sm"
+                    >
+                      <FaWhatsapp className="w-4 h-4" />
+                      <span>Open in WhatsApp</span>
+                    </a>
+                  )}
+                  <Button variant="primary" size="sm" onClick={() => setStatus({ loading: false, success: false, error: '', whatsappUrl: '' })}>
+                    Send Another Inquiry
+                  </Button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3 font-sans">
@@ -254,8 +260,9 @@ const ContactSection = ({ headingLevel = "h2" }) => {
 
                 <Button
                   type="submit"
+                  variant="primary"
                   icon={FaWhatsapp}
-                  className="w-72 mx-auto bg-bsa-green hover:bg-bsa-green/80 text-white/80 border-bsa-green font-black"
+                  className="w-full sm:w-80 mx-auto flex justify-center font-extrabold"
                   disabled={status.loading}
                 >
                   {status.loading ? 'Opening WhatsApp...' : 'Send Inquiry via WhatsApp'}
@@ -267,18 +274,43 @@ const ContactSection = ({ headingLevel = "h2" }) => {
 
         </div>
 
-        {/* Google Maps Location Frame */}
-        <div className="mt-10 sm:mt-12 rounded-3xl overflow-hidden shadow-bsa-card border-4 border-white bg-white h-72 sm:h-96 relative">
-          <iframe
-            title="EXCELLENT ACADEMY Lalajot Mahulani, Bridgmanganj Location Map"
-            src="https://maps.google.com/maps?q=Lalajot%20Mahulani%20Bridgmanganj%20Maharajganj%20UP%20273157&t=&z=14&ie=UTF8&iwloc=&output=embed"
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
+        {/* Verified Campus Location & Interactive Map */}
+        <div className="mt-10 sm:mt-12 space-y-4">
+          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-bsa-subtle border border-bsa-primary/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="text-[11px] font-extrabold text-bsa-secondary uppercase tracking-wider">
+                UP Board School Location &amp; Nearby Landmarks
+              </div>
+              <p className="text-xs sm:text-sm font-bold text-bsa-primary">
+                EXCELLENT ACADEMY — Lalajot Mahulani (Mahulani B.O.), Bridgmanganj, Tehsil Pharenda, District Maharajganj, UP – 273157
+              </p>
+              <p className="text-[11px] text-bsa-muted font-medium">
+                Coordinates: 27.1983° N, 83.1964° E • Serving Bridgmanganj, Lalajot, Mahulani &amp; Pharenda routes
+              </p>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=27.1983,83.1964"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-bsa-accent hover:bg-bsa-accent/90 text-bsa-primary font-extrabold text-xs uppercase tracking-wider shadow-xs transition-all"
+            >
+              <MapPin className="w-4 h-4 shrink-0" />
+              <span>Open in Google Maps</span>
+            </a>
+          </div>
+
+          <div className="rounded-3xl overflow-hidden shadow-bsa-card border-4 border-white bg-white h-72 sm:h-96 relative">
+            <iframe
+              title="EXCELLENT ACADEMY Lalajot Mahulani Bridgmanganj Maharajganj UP 273157 Map"
+              src="https://maps.google.com/maps?q=27.1983,83.1964%20(EXCELLENT%20ACADEMY%20Lalajot%20Mahulani%20Bridgmanganj)&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
         </div>
 
       </div>

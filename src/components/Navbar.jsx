@@ -188,7 +188,7 @@ const Navbar = () => {
             {/* Right Action CTA */}
             <div className="hidden lg:flex items-center gap-3 shrink-0">
               <Link
-                to="/admissions#admission-form"
+                to="/student-login"
                 className="inline-flex items-center justify-center px-4 py-2 text-sm gap-2 font-bold rounded-xl bg-bsa-green hover:bg-bsa-green/90 text-white shadow-md hover:shadow-lg border-2 border-bsa-green transition-all whitespace-nowrap"
               >
                 <span>Student Login</span>
@@ -199,7 +199,7 @@ const Navbar = () => {
             {/* Mobile & Tablet Hamburger + Login Controls */}
             <div className="flex lg:hidden items-center gap-2 shrink-0">
               <Link
-                to="/admissions#admission-form"
+                to="/student-login"
                 onClick={closeMobileMenu}
                 className="bg-bsa-accent hover:bg-bsa-accent/90 text-bsa-primary font-extrabold px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition-colors"
               >
@@ -309,7 +309,7 @@ const Navbar = () => {
 
                 <div className="pt-3 border-t border-white/15 flex flex-col gap-3">
                   <Link
-                    to="/admissions#admission-form"
+                    to="/student-login"
                     onClick={closeMobileMenu}
                     className="w-full inline-flex items-center justify-center px-5 py-3 text-base gap-2 font-extrabold rounded-xl bg-bsa-accent text-bsa-primary hover:bg-bsa-accent/90 shadow-md transition-all"
                   >

@@ -68,8 +68,10 @@ const YouTubeGallerySection = ({ headingLevel = "h2", subHeadingLevel = "h3" }) 
               {/* Thumbnail Image */}
               <img
                 src={video.thumbnail || `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
-                alt={`EXCELLENT ACADEMY Video ${video.id}`}
+                alt={`EXCELLENT ACADEMY UP Board School Activity Video ${video.id} - Bridgmanganj Maharajganj`}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 "
+                loading="lazy"
+                decoding="async"
               />
 
               {/* Dark Gradient Overlay */}

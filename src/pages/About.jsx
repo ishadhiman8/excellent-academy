@@ -16,9 +16,9 @@ const About = () => {
   return (
     <PageTransition>
       <SEO
-        title="About Us | EXCELLENT ACADEMY - UP Board School in Bridgmanganj, Maharajganj"
-        description="Learn about EXCELLENT ACADEMY in Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157. Dedicated to activity-based learning, scientific curiosity, and ethical values."
-        keywords="About EXCELLENT ACADEMY, UP Board School Bridgmanganj, Best School in Lalajot Mahulani, Maharajganj School 273157"
+        title="About EXCELLENT ACADEMY | Bridgmanganj, Maharajganj"
+        description="Discover EXCELLENT ACADEMY in Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157. UP Board English medium schooling rooted in academics and ethics."
+        keywords="best school in LALAJOT MAHULANI BRIDGMANAGANJ MAHARAJGANJ UP273157, school in LALAJOT MAHULANI BRIDGMANAGANJ UP273157, UP Board school address LALAJOT MAHULANI BRIDGMANAGANJ MAHARAJGANJ, about EXCELLENT ACADEMY"
         path="/about"
         schemaType="AboutPage"
         breadcrumbs={[

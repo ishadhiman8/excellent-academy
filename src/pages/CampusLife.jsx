@@ -12,8 +12,8 @@ const CampusLife = () => {
   return (
     <PageTransition>
       <SEO
-        title="Campus Life & Activities | EXCELLENT ACADEMY, Bridgmanganj"
-        description="Experience sports meets, science exhibitions, educational tours, and cultural events at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj, Maharajganj, UP - 273157."
+        title="Campus Life & Activities | EXCELLENT ACADEMY, UP 273157"
+        description="Experience sports meets, science exhibitions, heritage tours, and civic awareness programs at EXCELLENT ACADEMY, Lalajot Mahulani, Bridgmanganj 273157."
         keywords="EXCELLENT ACADEMY campus life, school sports cultural activities Bridgmanganj, Maharajganj student activities"
         path="/campus-life"
         breadcrumbs={[

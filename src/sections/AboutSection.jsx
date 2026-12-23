@@ -23,7 +23,7 @@ const AboutSection = () => {
           as="h2"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
 
           {/* LEFT: LAYERED IMAGE COLLAGE */}
           <motion.div
@@ -31,7 +31,7 @@ const AboutSection = () => {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            className="lg:col-span-6 relative"
+            className="lg:col-span-6 relative pb-0 sm:pb-6"
           >
             <div className="relative mx-auto max-w-md lg:max-w-none">
 
@@ -40,30 +40,29 @@ const AboutSection = () => {
               <div className="absolute -bottom-6 -right-6 w-44 h-44 bg-bsa-green/20 rounded-full blur-xl pointer-events-none"></div>
 
               {/* Main Primary Image */}
-              <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-bsa-card">
+              <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-bsa-card bg-bsa-bg-light">
                 <img
                   src={image1}
                   alt="EXCELLENT ACADEMY Students & Faculty on Campus"
-                  className="w-full h-[500px] object-cover object-top"
+                  className="w-full h-[400px] sm:h-[460px] lg:h-[500px] object-cover object-top"
                 />
               </div>
 
               {/* Smaller Overlapping Image */}
-              <div className="absolute -bottom-8 -right-4 sm:-right-8 w-3/5 rounded-2xl overflow-hidden border-4 border-white shadow-2xl hidden sm:block">
+              <div className="hidden sm:block sm:absolute -bottom-8 -right-4 lg:-right-8 w-1/2 lg:w-3/5 rounded-2xl overflow-hidden border-4 border-white shadow-2xl">
                 <img
                   src={image2}
                   alt="Student guidance and mentorship at EXCELLENT ACADEMY"
-                  className="w-full h-48 object-cover object-top"
+                  className="w-full h-40 lg:h-48 object-cover object-[center_35%]"
                 />
               </div>
 
-              {/* Floating Badge Box */}
-              <div className="absolute top-2 -left-4 sm:-left-8 bg-bsa-primary text-white p-2 rounded-2xl shadow-xl border-2 border-bsa-accent flex items-center gap-3">
-                <ShieldCheck className="w-6 h-6 text-bsa-accent shrink-0" />
-                <div>
-                  <div className="text-xs font-bold text-gray-200">Core Tagline</div>
-                  <div className="text-sm font-extrabold text-bsa-accent">Education With Ethics</div>
-                </div>
+              {/* Compact Top-Left Floating Title Badge */}
+              <div className="absolute top-2 left-2 sm:top-3 sm:-left-5 bg-bsa-primary text-white px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-lg border border-bsa-accent inline-flex items-center gap-1.5 z-10">
+                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-bsa-accent shrink-0" />
+                <span className="text-[10px] sm:text-xs font-extrabold text-bsa-accent whitespace-nowrap leading-none">
+                  Education With Ethics
+                </span>
               </div>
             </div>
           </motion.div>

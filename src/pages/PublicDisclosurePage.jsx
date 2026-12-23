@@ -218,8 +218,8 @@ const PublicDisclosurePage = () => {
   return (
     <PageTransition>
       <SEO
-        title="Mandatory Public Disclosure | EXCELLENT ACADEMY Bridgmanganj"
-        description="Official Statutory Mandatory Public Disclosure tables, UP Board recognition documents, safety certificates, academic calendar, staff roster, and infrastructure details of EXCELLENT ACADEMY."
+        title="Mandatory Public Disclosure | EXCELLENT ACADEMY, UP"
+        description="View statutory UP Board Mandatory Public Disclosure tables, safety certificates, academic calendar, and school documents of EXCELLENT ACADEMY, Maharajganj."
         keywords="EXCELLENT ACADEMY mandatory disclosure, public disclosure table, UP Board school recognition certificate Maharajganj"
         path="/public-disclosure"
         breadcrumbs={[
